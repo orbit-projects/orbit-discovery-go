@@ -6,13 +6,18 @@ not select Kubernetes, a registry backend, credentials, transport security, or a
 
 ```text
 Python orbit-discovery contract source (versioned .proto)
-     ├── Python ProcessServiceDiscovery bridge ↔ Core-supervised process host
+     ├── Python ProcessServiceDiscovery bridge ↔ compatible process host (external)
      └── orbit-discovery-go
            ├── generated Go client/server bindings
            ├── discovery.NewClient(existing grpc.ClientConnInterface)
            └── discovery.Register(existing grpc.ServiceRegistrar, Resolver)
                     └── concrete provider, e.g. orbit-kubernetes-go
 ```
+
+`orbit-discovery-go` supplies contract bindings and server/client helpers only. It does not provide
+the process host for `ProcessServiceDiscovery`. Any process integration must supply a host that
+implements the Orbit process-plugin protocol; the current Orbit Core package does not ship that
+Python host API.
 
 The canonical schema lives in `orbit-discovery/proto/orbit_discovery/v1`; this repository mirrors
 it for Go generation. Update the mirror and generated files together with the owning contract

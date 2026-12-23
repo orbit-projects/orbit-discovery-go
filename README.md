@@ -95,8 +95,9 @@ make build
 ```
 
 Tests use an in-memory gRPC transport. They do not verify a live registry, a Kubernetes cluster,
-Python Core process hosting, or release provenance. This package is in alpha and is not a
-production certification.
+or release provenance. This package is a host-neutral contract library; it does not implement
+process supervision, and this workspace currently has no Python Core process-host implementation.
+This package is in alpha and is not a production certification.
 
 Licensed under Apache-2.0.
 
