@@ -34,6 +34,24 @@ On 2026-10-10, generation was reproducible on Go 1.27.1, and `go test -race ./..
 `go build -trimpath ./...`, and `gofmt` checks passed. Go 1.24 CI compatibility and hosted rerun
 remain separate gates.
 
+## Release readiness
+
+Before tagging or publishing a release, verify the candidate commit and language-neutral contract:
+
+- Require hosted Go 1.24 and 1.27 checks to pass, including tests, race detection, vet, format,
+  build, license headers, and generated-code reproducibility. Record the exact toolchain used.
+- Regenerate the Go bindings from the mirrored `orbit.discovery.v1` schema using the pinned
+  `protoc`, `protoc-gen-go`, and `protoc-gen-go-grpc` versions. Review schema and generated Go diffs
+  together, and verify compatibility with the Python contract and any host implementations.
+- Preserve in-memory gRPC coverage for bounded requests/results/messages, endpoint and metadata
+  validation, sanitized statuses, cancellation, client/server behavior, and picker snapshot/update
+  semantics. Such tests do not validate a process host or provider registry.
+- Check that the module path, Go minimum version, exported API docs, changelog, license headers,
+  and release tags are consistent. Validate module reproducibility with the repository's documented
+  Go build/test commands and inspect the published module contents.
+- Keep the SDK host-neutral. It does not supervise subprocesses, provide credentials, enforce caller
+  egress policy, manage connection pools, or claim endpoint health.
+
 ## Contribution expectations
 
 Add focused regression coverage for behavior changes. Update the README and relevant guide when a contract, configuration option, security property, lifecycle rule, or operational assumption changes. Report the exact versions and services exercised; local checks do not imply hosted CI or release validation.
