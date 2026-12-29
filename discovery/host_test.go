@@ -20,11 +20,16 @@ import (
 )
 
 func TestNormalizeASCIIHostEnforcesDNSLengthAfterIDNAConversion(t *testing.T) {
-	maximum := strings.Repeat("a", 253)
+	maximum := strings.Join([]string{
+		strings.Repeat("a", 63), strings.Repeat("b", 63), strings.Repeat("c", 63), strings.Repeat("d", 61),
+	}, ".")
 	if host, ok := normalizeASCIIHost(maximum); !ok || host != maximum {
 		t.Fatalf("253-character ASCII hostname should be accepted: %q %v", host, ok)
 	}
-	if host, ok := normalizeASCIIHost(strings.Repeat("a", 254)); ok {
+	tooLong := strings.Join([]string{
+		strings.Repeat("a", 63), strings.Repeat("b", 63), strings.Repeat("c", 63), strings.Repeat("d", 62),
+	}, ".")
+	if host, ok := normalizeASCIIHost(tooLong); ok {
 		t.Fatalf("254-character ASCII hostname should be rejected: %q", host)
 	}
 }
