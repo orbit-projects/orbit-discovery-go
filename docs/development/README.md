@@ -37,8 +37,8 @@ behavior require separate evidence from the Go contract library checks.
 
 Before tagging or publishing a release, verify the candidate commit and language-neutral contract:
 
-- Require hosted Go 1.24 and 1.27 checks to pass, including tests, race detection, vet, format,
-  build, license headers, and generated-code reproducibility. Record the exact toolchain used.
+- Require the hosted Go 1.24 and 1.27 jobs to pass: race-enabled tests, vet, build, and generated-code
+  reproducibility. Review formatting and license headers separately; those are not CI jobs.
 - Regenerate the Go bindings from the mirrored `orbit.discovery.v1` schema using the pinned
   `protoc`, `protoc-gen-go`, and `protoc-gen-go-grpc` versions. Review schema and generated Go diffs
   together, and verify compatibility with the Python contract and any host implementations.

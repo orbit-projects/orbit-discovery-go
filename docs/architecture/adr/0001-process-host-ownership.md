@@ -7,8 +7,8 @@
 ## Context
 
 This repository provides generated Go Protobuf bindings and bounded client/server helpers for the
-Orbit Discovery contract. Its architecture diagram previously named a Core-supervised process host
-for the Python bridge, but the current Core package does not include a Python process-host API.
+Orbit Discovery contract. Its architecture diagram previously assigned process-host ownership to
+Core, although process supervision is outside this repository's contract-library boundary.
 
 ## Decision
 
