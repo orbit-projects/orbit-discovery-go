@@ -114,6 +114,27 @@ func TestResolveNormalizesIDNAHostAndRejectsTypedNilResolver(t *testing.T) {
 	}
 }
 
+func TestResolveBoundsCanonicalHostRatherThanUnicodeByteLength(t *testing.T) {
+	label := strings.Repeat("ａ", 50)
+	canonicalLabel := strings.Repeat("a", 50)
+	host := strings.Join([]string{label, label, label, label}, ".")
+	want := strings.Join([]string{canonicalLabel, canonicalLabel, canonicalLabel, canonicalLabel}, ".")
+	if len(host) <= 253 || len(want) > 253 {
+		t.Fatal("test input must expand in UTF-8 while fitting the normalized DNS bound")
+	}
+	client := testClient(t, resolverFunc(func(_ context.Context, name string) ([]discovery.Instance, error) {
+		return []discovery.Instance{{Service: name, InstanceID: "catalog-idna", Host: host, Port: 443,
+			Scheme: "https", Weight: 1}}, nil
+	}))
+	instances, err := client.Resolve(context.Background(), "catalog")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(instances) != 1 || instances[0].Host != want {
+		t.Fatalf("host should normalize within the canonical DNS limit: %#v", instances)
+	}
+}
+
 func TestProviderFailuresAreSanitized(t *testing.T) {
 	client := testClient(t, resolverFunc(func(context.Context, string) ([]discovery.Instance, error) {
 		return nil, errors.New("credentials leaked: private-token")

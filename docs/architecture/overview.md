@@ -16,8 +16,7 @@ Python orbit-discovery contract source (versioned .proto)
 
 `orbit-discovery-go` supplies contract bindings and server/client helpers only. It does not provide
 the process host for `ProcessServiceDiscovery`. Any process integration must supply a host that
-implements the Orbit process-plugin protocol; the current Orbit Core package does not ship that
-Python host API.
+implements the Orbit process-plugin protocol.
 
 The canonical schema lives in `orbit-discovery/proto/orbit_discovery/v1`; this repository mirrors
 it for Go generation. Update the mirror and generated files together with the owning contract
