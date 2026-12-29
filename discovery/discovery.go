@@ -246,7 +246,7 @@ func validateIdentifier(value string) error {
 }
 
 func normalizeHost(value string) (string, bool) {
-	if value == "" || len(value) > 253 || strings.TrimSpace(value) != value || strings.ContainsAny(value, `/\\@?#%`) {
+	if value == "" || utf8.RuneCountInString(value) > 253 || strings.TrimSpace(value) != value || strings.ContainsAny(value, `/\\@?#%`) {
 		return "", false
 	}
 	for _, char := range value {

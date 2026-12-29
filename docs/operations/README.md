@@ -37,7 +37,8 @@ consumer; this SDK only validates and normalizes the address syntax.
 ## Contract limits
 
 - Service and instance identifiers: 128 ASCII bytes maximum.
-- Hostnames: 253 bytes maximum; IP literals are canonicalized and DNS names use IDNA lookup rules.
+- Normalized hostnames: 253 ASCII bytes maximum; Unicode DNS names use IDNA lookup rules and are
+  bounded after normalization. IP literals are canonicalized.
 - Port: 1–65,535; scheme: `http` or `https`; weight: 1–1,000.
 - Metadata: at most 16 keys, 64-byte keys, 256 Unicode scalars per value, and 4 KiB total per
   instance.
