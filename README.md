@@ -95,8 +95,8 @@ make build
 ```
 
 Tests use an in-memory gRPC transport. They do not verify a live registry, a Kubernetes cluster,
-or release provenance. This package is a host-neutral contract library; it does not implement
-process supervision, and this workspace currently has no Python Core process-host implementation.
+or release provenance. This package is a host-neutral contract library and does not implement
+process supervision; applications provide a compatible host.
 This package is in alpha and is not a production certification.
 
 Licensed under Apache-2.0.
