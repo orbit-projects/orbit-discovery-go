@@ -30,9 +30,8 @@ Review and include generated `v1` files with the contract change. CI regenerates
 requires that the generated tree has no differences. The license-header script is part of
 `make generate` so generated source keeps the repository's Apache-2.0 notice.
 
-On 2026-10-10, generation was reproducible on Go 1.27.1, and `go test -race ./...`, `go vet ./...`,
-`go build -trimpath ./...`, and `gofmt` checks passed. Go 1.24 CI compatibility and hosted rerun
-remain separate gates.
+Use hosted workflow results for CI status. Cross-language schema compatibility and provider-host
+behavior require separate evidence from the Go contract library checks.
 
 ## Release readiness
 
