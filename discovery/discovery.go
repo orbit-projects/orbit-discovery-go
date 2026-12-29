@@ -261,10 +261,14 @@ func normalizeHost(value string) (string, bool) {
 	if err != nil {
 		return "", false
 	}
-	host = strings.ToLower(host)
-	if host == "" {
+	return normalizeASCIIHost(host)
+}
+
+func normalizeASCIIHost(host string) (string, bool) {
+	if host == "" || len(host) > 253 {
 		return "", false
 	}
+	host = strings.ToLower(host)
 	for _, label := range strings.Split(host, ".") {
 		if !dnsLabelPattern.MatchString(label) {
 			return "", false
